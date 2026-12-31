@@ -1,26 +1,640 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Tahoma", "Segoe UI", "Trebuchet MS", var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-os-body: var(--window-body);
+  --color-os-surface: var(--surface-inset);
+  --color-os-surface-alt: var(--surface-subtle);
+  --color-os-text: var(--text-main);
+  --color-os-muted: var(--text-muted);
+  --color-os-border: var(--window-border);
+  --color-os-accent: var(--accent);
+  --color-os-accent-hover: var(--accent-hover);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Daylight Blue — Modern Retro Studio */
+  --wallpaper-fallback: #245EDB;
+  --window-body: #F3F2EC;
+  --surface-inset: #FFFFFF;
+  --surface-subtle: #E9E7DF;
+  --surface-hover: #E1DFD5;
+  --window-border: #1F4E9C;
+  --window-border-inner: #CBC6BA;
+  --rule-subtle: #DDD9CE;
+  --window-shadow: 0 14px 36px rgba(15, 30, 62, 0.2), 0 1px 4px rgba(15, 30, 62, 0.14);
+
+  --titlebar-start: #2359C9;
+  --titlebar-end: #4A87EC;
+  --titlebar-text: #FFFFFF;
+  --titlebar-border: #1944A1;
+  --titlebar-control-bg: rgba(255, 255, 255, 0.16);
+  --titlebar-control-hover: rgba(255, 255, 255, 0.3);
+  --titlebar-close-bg: #B93B2B;
+  --titlebar-close-hover: #CF4635;
+
+  --text-main: #16181D;
+  --text-muted: #4C5260;
+  --text-subtle: #687080;
+  --text-on-wallpaper: #FFFFFF;
+  --text-wallpaper-shadow: 0 1px 3px rgba(8, 22, 48, 0.88);
+
+  --accent: #0B53C8;
+  --accent-hover: #0841A0;
+  --accent-soft: rgba(11, 83, 200, 0.08);
+
+  /* Portrait frame tokens */
+  --portrait-border: #C8CDD6;
+  --portrait-matte: #FFFFFF;
+
+  /* Mini SQL IDE Strip tokens (Daylight Blue) */
+  --sql-header-bg: #F8F9FB;
+  --sql-row-bg: #FFFFFF;
+  --sql-border: #CBD2DC;
+  --sql-accent: #0B53C8;
+  --sql-ok: #1E6B3A;
+  --sql-running: #8A5A00;
+
+  /* Shared Theme-Aware Desktop Icon System (Daylight Blue) */
+  --icon-border: rgba(255, 255, 255, 0.65);
+  --icon-highlight: rgba(255, 255, 255, 0.38);
+  --icon-fg: #FFFFFF;
+  --icon-home-bg: #2D68C4;
+  --icon-projects-bg: #C48A1E;
+  --icon-articles-bg: #326E96;
+  --icon-about-bg: #4B5D70;
+  --icon-contact-bg: #1F7A77;
+  --icon-snake-bg: #2F5D3A;
+
+  --taskbar-bg: linear-gradient(180deg, #2D62CF 0%, #1F51BA 18%, #1B47A6 86%, #143A8B 100%);
+  --taskbar-border: #5588EA;
+  --taskbar-text: #FFFFFF;
+  --taskbar-tray-bg: linear-gradient(180deg, #167FD0 0%, #0E65B4 100%);
+  --taskbar-tray-border: #104D92;
+
+  --start-btn-bg: linear-gradient(180deg, #3D9448 0%, #2C7A3A 55%, #22642F 100%);
+  --start-btn-hover: linear-gradient(180deg, #47A453 0%, #338942 55%, #287236 100%);
+  --start-btn-border: #1A5024;
+
+  --menu-bg: #F4F3ED;
+  --menu-header-bg: linear-gradient(180deg, #2359C9 0%, #3A76E5 100%);
+  --menu-hover-bg: #1F51BA;
+  --menu-hover-text: #FFFFFF;
+
+  --control-bg: #FFFFFF;
+  --control-border: #9F9A8D;
+  --control-hover-bg: #EAE7DE;
+  --bevel-light: #FFFFFF;
+  --bevel-dark: #7F7B70;
+
+  --status-bg: #E8E5DC;
+  --status-border: #CBC6B8;
+
+  /* Desktop shortcut tokens */
+  --shortcut-hover-bg: rgba(255, 255, 255, 0.2);
+  --shortcut-hover-border: rgba(255, 255, 255, 0.55);
+  --shortcut-active-bg: rgba(15, 42, 92, 0.46);
+  --shortcut-active-border: rgba(255, 255, 255, 0.8);
+
+  /* LCD Snake tokens */
+  --lcd-bg: #9EB390;
+  --lcd-pixel: #151E11;
+  --lcd-grid: rgba(21, 30, 17, 0.09);
+  --lcd-bezel: #363C35;
+
+  /* Unified Editorial Articles Library (restrained accents) */
+  --type-onsite: #5B4B8A;
+  --type-onsite-soft: rgba(91, 75, 138, 0.09);
+  --type-external: #2C5E8A;
+  --type-external-soft: rgba(44, 94, 138, 0.09);
+  --type-note: #246A68;
+  --type-note-soft: rgba(36, 106, 104, 0.09);
+
+  /* Fresh Pastel Retro Signal Tiles (Daylight Blue) */
+  --pastel-mint-bg: #EAF6EE;
+  --pastel-mint-border: #8CC5A0;
+  --pastel-mint-accent: #1F6E43;
+
+  --pastel-sky-bg: #EAF3FC;
+  --pastel-sky-border: #8AB6E0;
+  --pastel-sky-accent: #1E5A94;
+
+  --pastel-butter-bg: #FDF7DF;
+  --pastel-butter-border: #D9C06C;
+  --pastel-butter-accent: #7A5A00;
+
+  --pastel-lavender-bg: #F1ECFA;
+  --pastel-lavender-border: #B3A0D9;
+  --pastel-lavender-accent: #533B87;
+
+  --pastel-peach-bg: #FDF0EA;
+  --pastel-peach-border: #E0A88C;
+  --pastel-peach-accent: #8F4120;
+
+  /* Social Channel Pastel Retro Tints (Daylight Blue) */
+  --social-email-bg: #E2EEFC;
+  --social-linkedin-bg: #DCEBFF;
+  --social-github-bg: #E4E9F0;
+  --social-youtube-bg: #FFE0E3;
+  --social-x-bg: #E7EAEE;
+  --social-substack-bg: #FFE8D6;
+  --social-instagram-bg: #F5E1FF;
+
+  /* Wallpaper crossfade state */
+  --wallpaper-day-opacity: 1;
+  --wallpaper-night-opacity: 0;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Midnight Slate — Modern Retro Studio */
+  --wallpaper-fallback: #0F1522;
+  --window-body: #14161A;
+  --surface-inset: #0D0F12;
+  --surface-subtle: #1B1F26;
+  --surface-hover: #242934;
+  --window-border: #353C4A;
+  --window-border-inner: #272D38;
+  --rule-subtle: #222731;
+  --window-shadow: 0 20px 44px rgba(0, 0, 0, 0.56), 0 1px 4px rgba(0, 0, 0, 0.4);
+
+  --titlebar-start: #262B35;
+  --titlebar-end: #15181E;
+  --titlebar-text: #E8EAF0;
+  --titlebar-border: #363E4D;
+  --titlebar-control-bg: rgba(255, 255, 255, 0.06);
+  --titlebar-control-hover: rgba(255, 255, 255, 0.14);
+  --titlebar-close-bg: #913232;
+  --titlebar-close-hover: #AB3C3C;
+
+  --text-main: #E8EAF0;
+  --text-muted: #9BA3B4;
+  --text-subtle: #788196;
+  --text-on-wallpaper: #EEF1F6;
+  --text-wallpaper-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+
+  --accent: #5BA3FF;
+  --accent-hover: #7DB6FF;
+  --accent-soft: rgba(91, 163, 255, 0.12);
+
+  /* Portrait frame tokens */
+  --portrait-border: #2F3644;
+  --portrait-matte: #14161A;
+
+  /* Mini SQL IDE Strip tokens (Midnight Slate — muted phosphor/amber, no neon) */
+  --sql-header-bg: #1A1D24;
+  --sql-row-bg: #0D0F12;
+  --sql-border: #2A303C;
+  --sql-accent: #7BC48E;
+  --sql-ok: #7BC48E;
+  --sql-running: #D1A95A;
+
+  /* Shared Theme-Aware Desktop Icon System (Midnight Slate — controlled luminance) */
+  --icon-border: rgba(226, 234, 248, 0.24);
+  --icon-highlight: rgba(255, 255, 255, 0.14);
+  --icon-fg: #EEF3FA;
+  --icon-home-bg: #31547A;
+  --icon-projects-bg: #8D6A29;
+  --icon-articles-bg: #355D7F;
+  --icon-about-bg: #465062;
+  --icon-contact-bg: #296666;
+  --icon-snake-bg: #2F5337;
+
+  --taskbar-bg: linear-gradient(180deg, #1E232C 0%, #14171D 100%);
+  --taskbar-border: #313846;
+  --taskbar-text: #E8EAF0;
+  --taskbar-tray-bg: linear-gradient(180deg, #101319 0%, #0C0E13 100%);
+  --taskbar-tray-border: #282E3A;
+
+  --start-btn-bg: linear-gradient(180deg, #2D6B5A 0%, #225447 100%);
+  --start-btn-hover: linear-gradient(180deg, #357D69 0%, #286455 100%);
+  --start-btn-border: #1A4036;
+
+  --menu-bg: #171A20;
+  --menu-header-bg: linear-gradient(180deg, #262B35 0%, #171B22 100%);
+  --menu-hover-bg: #2A4670;
+  --menu-hover-text: #FFFFFF;
+
+  --control-bg: #1C2027;
+  --control-border: #3B4354;
+  --control-hover-bg: #252B36;
+  --bevel-light: #3C4454;
+  --bevel-dark: #0A0C10;
+
+  --status-bg: #101216;
+  --status-border: #242934;
+
+  /* Desktop shortcut tokens */
+  --shortcut-hover-bg: rgba(255, 255, 255, 0.1);
+  --shortcut-hover-border: rgba(255, 255, 255, 0.28);
+  --shortcut-active-bg: rgba(91, 163, 255, 0.2);
+  --shortcut-active-border: rgba(125, 182, 255, 0.65);
+
+  /* LCD Snake tokens */
+  --lcd-bg: #121A11;
+  --lcd-pixel: #9BE585;
+  --lcd-grid: rgba(155, 229, 133, 0.08);
+  --lcd-bezel: #0B0E0B;
+
+  /* Unified Editorial Articles Library (restrained accents) */
+  --type-onsite: #A995E0;
+  --type-onsite-soft: rgba(169, 149, 224, 0.12);
+  --type-external: #7DB0E6;
+  --type-external-soft: rgba(125, 176, 230, 0.12);
+  --type-note: #6CC2BE;
+  --type-note-soft: rgba(108, 194, 190, 0.12);
+
+  /* Fresh Pastel Retro Signal Tiles (Midnight Slate — muted tinted surfaces) */
+  --pastel-mint-bg: #16231C;
+  --pastel-mint-border: #335743;
+  --pastel-mint-accent: #8FD4A9;
+
+  --pastel-sky-bg: #15202D;
+  --pastel-sky-border: #325070;
+  --pastel-sky-accent: #8CC2F0;
+
+  --pastel-butter-bg: #252113;
+  --pastel-butter-border: #5E522B;
+  --pastel-butter-accent: #E6CE7A;
+
+  --pastel-lavender-bg: #1E1A2B;
+  --pastel-lavender-border: #4B3E6B;
+  --pastel-lavender-accent: #C5B3EE;
+
+  --pastel-peach-bg: #261B16;
+  --pastel-peach-border: #5F3F32;
+  --pastel-peach-accent: #F0B497;
+
+  /* Social Channel Pastel Retro Tints (Midnight Slate) */
+  --social-email-bg: #1F3248;
+  --social-linkedin-bg: #243B55;
+  --social-github-bg: #2C323B;
+  --social-youtube-bg: #4D292F;
+  --social-x-bg: #2A2E35;
+  --social-substack-bg: #4B3324;
+  --social-instagram-bg: #412B4C;
+
+  /* Wallpaper crossfade state */
+  --wallpaper-day-opacity: 0;
+  --wallpaper-night-opacity: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--window-body);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* Window chrome — synced with atmospheric dusk/dawn transition */
+.os-window {
+  background-color: var(--window-body);
+  border: 1.5px solid var(--window-border);
+  box-shadow: var(--window-shadow);
+  color: var(--text-main);
+  transition:
+    background-color 650ms ease,
+    border-color 650ms ease,
+    color 450ms ease,
+    box-shadow 650ms ease;
+}
+
+.os-titlebar {
+  background: linear-gradient(90deg, var(--titlebar-start) 0%, var(--titlebar-end) 100%);
+  color: var(--titlebar-text);
+  border-bottom: 1px solid var(--titlebar-border);
+  font-family: var(--font-ui);
+  transition:
+    background-color 650ms ease,
+    color 450ms ease,
+    border-color 650ms ease;
+}
+
+.os-surface {
+  background-color: var(--surface-inset);
+  border: 1px solid var(--window-border-inner);
+  transition:
+    background-color 650ms ease,
+    color 450ms ease,
+    border-color 650ms ease,
+    box-shadow 650ms ease;
+}
+
+/* Shared theme-aware desktop icon badge */
+.os-icon-badge {
+  border: 1px solid var(--icon-border);
+  box-shadow: inset 0 1px 0 var(--icon-highlight);
+  color: var(--icon-fg);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease,
+    transform 140ms ease;
+}
+
+.os-tile {
+  background-color: var(--surface-inset);
+  border: 1px solid var(--window-border-inner);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 140ms ease;
+}
+
+.os-tile:hover {
+  border-color: var(--accent);
+}
+
+/* Retro beveled card interaction for homepage project & connection buttons */
+.os-tile-retro {
+  background-color: var(--surface-inset);
+  border: 1px solid var(--window-border-inner);
+  box-shadow: inset 1px 1px 0 var(--bevel-light), inset -1px -1px 0 var(--bevel-dark);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.os-tile-retro:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.os-tile-retro:active {
+  transform: translateY(1px);
+  box-shadow: inset 1px 1px 0 var(--bevel-dark), inset -1px -1px 0 var(--bevel-light);
+}
+
+.os-taskbar {
+  background: var(--taskbar-bg);
+  border-top: 1px solid var(--taskbar-border);
+  color: var(--taskbar-text);
+  font-family: var(--font-ui);
+  transition:
+    background-color 650ms ease,
+    color 450ms ease,
+    border-color 650ms ease,
+    box-shadow 650ms ease;
+}
+
+.os-start-btn {
+  background: var(--start-btn-bg);
+  border: 1px solid var(--start-btn-border);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  transition:
+    background-color 650ms ease,
+    color 450ms ease,
+    border-color 650ms ease,
+    box-shadow 650ms ease;
+}
+
+.os-start-btn:hover {
+  background: var(--start-btn-hover);
+}
+
+.os-tray {
+  background: var(--taskbar-tray-bg);
+  border-left: 1px solid var(--taskbar-tray-border);
+  transition:
+    background-color 650ms ease,
+    border-color 650ms ease;
+}
+
+.os-btn {
+  background-color: var(--control-bg);
+  border: 1px solid var(--control-border);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  transition:
+    background-color 650ms ease,
+    border-color 650ms ease,
+    color 450ms ease,
+    box-shadow 650ms ease,
+    transform 110ms ease;
+}
+
+.os-btn:hover {
+  background-color: var(--control-hover-bg);
+}
+
+/* Tactile retro bevel CTA buttons */
+.os-btn-retro {
+  background-color: var(--control-bg);
+  border: 1px solid var(--control-border);
+  box-shadow: inset 1px 1px 0 var(--bevel-light), inset -1px -1px 0 var(--bevel-dark);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  transition:
+    background-color 650ms ease,
+    border-color 650ms ease,
+    color 450ms ease,
+    transform 100ms ease,
+    box-shadow 650ms ease;
+}
+
+.os-btn-retro:hover {
+  background-color: var(--control-hover-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.os-btn-retro:active {
+  transform: translateY(1px);
+  box-shadow: inset 1px 1px 0 var(--bevel-dark), inset -1px -1px 0 var(--bevel-light);
+}
+
+.os-btn-primary {
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 100ms ease,
+    box-shadow 100ms ease;
+}
+
+.os-btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.os-btn-primary-retro {
+  background-color: var(--accent);
+  border: 1px solid var(--accent-hover);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.34), inset -1px -1px 0 rgba(0, 0, 0, 0.32);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 100ms ease,
+    box-shadow 100ms ease;
+}
+
+.os-btn-primary-retro:hover {
+  background-color: var(--accent-hover);
+}
+
+.os-btn-primary-retro:active {
+  transform: translateY(1px);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.32), inset -1px -1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.os-desktop-label {
+  color: var(--text-on-wallpaper);
+  text-shadow: var(--text-wallpaper-shadow);
+  font-family: var(--font-ui);
+}
+
+.os-shortcut {
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.os-shortcut:hover {
+  background-color: var(--shortcut-hover-bg);
+  border-color: var(--shortcut-hover-border);
+}
+
+.os-shortcut[data-active="true"] {
+  background-color: var(--shortcut-active-bg);
+  border-color: var(--shortcut-active-border);
+}
+
+.wallpaper-layer {
+  transition: opacity 1200ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+/* GPU-composited Dusk / Golden-Hour / Dawn wash overlay */
+.atmosphere-wash {
+  opacity: 0;
+  will-change: opacity;
+}
+
+@keyframes duskToNightWash {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dawnToDayWash {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+html[data-transitioning="to-dark"] .atmosphere-wash {
+  background: linear-gradient(
+    180deg,
+    rgba(38, 30, 74, 0.22) 0%,
+    rgba(255, 138, 76, 0.28) 55%,
+    rgba(38, 30, 74, 0.18) 100%
+  );
+  animation: duskToNightWash 1200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+html[data-transitioning="to-light"] .atmosphere-wash {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 198, 128, 0.22) 0%,
+    rgba(255, 222, 173, 0.16) 60%,
+    rgba(255, 198, 128, 0.08) 100%
+  );
+  animation: dawnToDayWash 1150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes sqlCaretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.sql-caret {
+  animation: sqlCaretBlink 1s step-end infinite;
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-layer,
+  .os-window,
+  .os-titlebar,
+  .os-taskbar,
+  .os-tray,
+  .os-surface,
+  .os-icon-badge,
+  .os-tile,
+  .os-tile-retro,
+  .os-btn,
+  .os-btn-retro,
+  .os-btn-primary,
+  .os-btn-primary-retro,
+  .os-start-btn,
+  .os-shortcut {
+    transition-duration: 150ms !important;
+  }
+
+  .atmosphere-wash {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .sql-caret {
+    animation: none !important;
+    opacity: 1;
+  }
 }
