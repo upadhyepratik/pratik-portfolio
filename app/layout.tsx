@@ -18,6 +18,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  
+  metadataBase: new URL("https://pratik-portfolio-lac.vercel.app/"), // <-- replace with your exact Vercel URL
+  title: {
+    default: "Pratik Upadhye — Data Analyst, Business Analyst & BI Developer",
+    template: "%s — Pratik Upadhye",
+  
   title: {
     default: "Pratik Upadhye — Data Analyst, Business Analyst & BI Developer",
     template: "%s — Pratik Upadhye",
@@ -198,7 +204,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-screen antialiased">
