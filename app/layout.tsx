@@ -18,12 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  
-  metadataBase: new URL("https://pratik-portfolio-lac.vercel.app/"), // <-- replace with your exact Vercel URL
-  title: {
-    default: "Pratik Upadhye — Data Analyst, Business Analyst & BI Developer",
-    template: "%s — Pratik Upadhye",
-  
+  metadataBase: new URL("https://pratik-portfolio-lac.vercel.app"),
   title: {
     default: "Pratik Upadhye — Data Analyst, Business Analyst & BI Developer",
     template: "%s — Pratik Upadhye",
